@@ -2,52 +2,59 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Simple Calculator</title>
+<title>Advanced Calculator</title>
 
 <style>
+
 body{
     font-family: Arial, sans-serif;
-    background:#f2f2f2;
+    background: linear-gradient(135deg,#4facfe,#00f2fe);
+    height:100vh;
     display:flex;
     justify-content:center;
     align-items:center;
-    height:100vh;
 }
 
 .calculator{
-    background:#222;
+    background:#1e1e1e;
     padding:20px;
-    border-radius:10px;
-    width:260px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
 }
 
 #display{
     width:100%;
-    height:50px;
-    font-size:22px;
+    height:60px;
+    font-size:24px;
     text-align:right;
-    margin-bottom:10px;
     padding:10px;
+    margin-bottom:15px;
     border:none;
-    border-radius:5px;
+    border-radius:10px;
 }
 
 .buttons{
     display:grid;
-    grid-template-columns:repeat(4,1fr);
+    grid-template-columns:repeat(4,70px);
     gap:10px;
 }
 
 button{
-    padding:15px;
-    font-size:18px;
+    height:60px;
+    font-size:20px;
     border:none;
-    border-radius:5px;
+    border-radius:10px;
     cursor:pointer;
+    transition:0.2s;
 }
 
 button:hover{
-    opacity:0.8;
+    transform:scale(1.05);
+}
+
+.number{
+    background:#2d2d2d;
+    color:white;
 }
 
 .operator{
@@ -58,75 +65,103 @@ button:hover{
 .equal{
     background:#28a745;
     color:white;
-    grid-column: span 2;
 }
 
 .clear{
     background:#dc3545;
     color:white;
 }
-</style>
 
+.delete{
+    background:#6c757d;
+    color:white;
+}
+
+</style>
 </head>
+
 <body>
 
 <div class="calculator">
 
-<input type="text" id="display" disabled>
+<input type="text" id="display" readonly>
 
 <div class="buttons">
 
-<button onclick="clearDisplay()" class="clear">C</button>
-<button onclick="deleteLast()">DEL</button>
-<button onclick="appendValue('%')">%</button>
-<button onclick="appendValue('/')" class="operator">/</button>
+<button class="clear" onclick="clearDisplay()">C</button>
+<button class="delete" onclick="deleteLast()">DEL</button>
+<button class="operator" onclick="append('%')">%</button>
+<button class="operator" onclick="append('/')">÷</button>
 
-<button onclick="appendValue('7')">7</button>
-<button onclick="appendValue('8')">8</button>
-<button onclick="appendValue('9')">9</button>
-<button onclick="appendValue('*')" class="operator">*</button>
+<button class="number" onclick="append('7')">7</button>
+<button class="number" onclick="append('8')">8</button>
+<button class="number" onclick="append('9')">9</button>
+<button class="operator" onclick="append('*')">×</button>
 
-<button onclick="appendValue('4')">4</button>
-<button onclick="appendValue('5')">5</button>
-<button onclick="appendValue('6')">6</button>
-<button onclick="appendValue('-')" class="operator">-</button>
+<button class="number" onclick="append('4')">4</button>
+<button class="number" onclick="append('5')">5</button>
+<button class="number" onclick="append('6')">6</button>
+<button class="operator" onclick="append('-')">−</button>
 
-<button onclick="appendValue('1')">1</button>
-<button onclick="appendValue('2')">2</button>
-<button onclick="appendValue('3')">3</button>
-<button onclick="appendValue('+')" class="operator">+</button>
+<button class="number" onclick="append('1')">1</button>
+<button class="number" onclick="append('2')">2</button>
+<button class="number" onclick="append('3')">3</button>
+<button class="operator" onclick="append('+')">+</button>
 
-<button onclick="appendValue('0')">0</button>
-<button onclick="appendValue('.')">.</button>
-<button onclick="calculate()" class="equal">=</button>
+<button class="number" onclick="append('0')">0</button>
+<button class="number" onclick="append('.')">.</button>
+<button class="equal" onclick="calculate()">=</button>
 
 </div>
 </div>
 
 <script>
 
-let display = document.getElementById("display");
+let display=document.getElementById("display");
 
-function appendValue(value){
-    display.value += value;
+function append(value){
+    display.value+=value;
 }
 
 function clearDisplay(){
-    display.value = "";
+    display.value="";
 }
 
 function deleteLast(){
-    display.value = display.value.slice(0,-1);
+    display.value=display.value.slice(0,-1);
 }
 
 function calculate(){
+
     try{
-        display.value = eval(display.value);
+        let result=Function('"use strict";return ('+display.value+')')();
+        display.value=result;
     }
     catch{
-        display.value = "Error";
+        display.value="Error";
     }
+
 }
+
+document.addEventListener("keydown",function(e){
+
+    if(!isNaN(e.key) || "+-*/.%".includes(e.key)){
+        append(e.key);
+    }
+
+    if(e.key==="Enter"){
+        calculate();
+    }
+
+    if(e.key==="Backspace"){
+        deleteLast();
+    }
+
+    if(e.key==="Escape"){
+        clearDisplay();
+    }
+
+});
 
 </script>
 
